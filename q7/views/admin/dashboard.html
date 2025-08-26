@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <h2>Admin Dashboard</h2>
+  <nav>
+    <a href="category.html">Manage Categories</a> |
+    <a href="product.html">Manage Products</a>
+  </nav>
+  <div id="summary"></div>
+  <script>
+    // Example: Show total categories and products
+    Promise.all([
+      fetch("/admin/category").then(res => res.json()),
+      fetch("/admin/product").then(res => res.json())
+    ]).then(([categories, products]) => {
+      document.getElementById("summary").innerHTML = `
+        <p>Total Categories: ${categories.length}</p>
+        <p>Total Products: ${products.length}</p>
+      `;
+    });
+  </script>
+</body>
+</html>

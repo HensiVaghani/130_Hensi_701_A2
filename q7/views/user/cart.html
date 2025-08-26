@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Shopping Cart</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <h2>Your Cart</h2>
+  <table border="1" id="cartTable">
+    <thead>
+      <tr>
+        <th>Product</th>
+        <th>Quantity</th>
+        <th>Price</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+  <p id="total"></p>
+  <script>
+const userId = "68a93e57dd8b9d39f5318f03"; // Must match shop.html
+
+fetch(`/cart/${userId}`)
+  .then(res => res.json())
+  .then(cart => {
+    let total = 0;
+    const tbody = document.querySelector("#cartTable tbody");
+    tbody.innerHTML = "";
+    if (cart && cart.items) {
+      cart.items.forEach(item => {
+        total += item.product.price * item.quantity;
+        tbody.innerHTML += `
+          <tr>
+            <td>${item.product.name}</td>
+            <td>${item.quantity}</td>
+            <td>₹${item.product.price * item.quantity}</td>
+          </tr>
+        `;
+      });
+    }
+    document.getElementById("total").textContent = "Total: ₹" + total;
+  });
+</script>
+</body>
+</html>

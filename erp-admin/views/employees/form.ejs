@@ -1,0 +1,11 @@
+
+<h2><%= employee._id ? 'Edit' : 'New' %> Employee</h2>
+<form method="post" action="<%= action %>">
+  <label>Name <input name="name" value="<%= employee.name || '' %>" required></label>
+  <label>Email <input type="email" name="email" value="<%= employee.email || '' %>" required></label>
+  <label>Department <input name="department" value="<%= employee.department || '' %>"></label>
+  <label>Basic <input type="number" name="basic" value="<%= employee.basic || 0 %>" required></label>
+  <label>HRA % <input type="number" name="hraPct" value="<%= employee.hraPct || 40 %>"></label>
+  <label>Deductions <input type="number" name="deductions" value="<%= employee.deductions || 0 %>"></label>
+  <button>Save</button>
+</form>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Weather + Cat Fact Utility</title>
+</head>
+<body>
+  <h1>Utility Demo</h1>
+
+  <h2>Backend call (via Node.js server → Weather API)</h2>
+  <input id="cityBackend" placeholder="Enter city">
+  <button onclick="getBackendWeather()">Get Weather</button>
+  <pre id="backendResult"></pre>
+
+  <h2>Frontend direct call (Browser → Cat Fact API)</h2>
+  <button onclick="getFrontendFact()">Get Cat Fact</button>
+  <pre id="frontendResult"></pre>
+
+  <script>
+    // Backend weather
+    async function getBackendWeather() {
+      const city = document.getElementById("cityBackend").value;
+      const res = await fetch(`/api/weather/${city}`);
+      const data = await res.json();
+      document.getElementById("backendResult").textContent =
+        JSON.stringify(data, null, 2);
+    }
+
+    // Frontend direct API call (Cat Facts)
+    async function getFrontendFact() {
+      const res = await fetch("https://catfact.ninja/fact");
+      const data = await res.json();
+      document.getElementById("frontendResult").textContent =
+        data.fact; // just show the fact text
+    }
+  </script>
+</body>
+</html>

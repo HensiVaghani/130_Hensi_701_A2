@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Registration</title>
+</head>
+<body>
+    <h2>Registration Form</h2>
+    <form action="/register" method="POST" enctype="multipart/form-data">
+        <div>
+            <label>Username:</label>
+            <input type="text" name="username" value="<%= data.username || '' %>">
+            <br>
+            <span style="color: red;"><%= errors.username?.msg %></span>
+            <br><br>
+        </div>
+
+        <div>
+            <label>Email:</label>
+            <input type="text" name="email" value="<%= data.email || '' %>">
+            <br>
+            <span style="color: red;"><%= errors.email?.msg %></span>
+            <br><br>
+        </div>
+
+        <div>
+            <label>Password:</label>
+            <input type="password" name="password">
+            <br>
+            <span style="color: red;"><%= errors.password?.msg %></span>
+            <br><br>
+        </div>
+
+        <div>
+            <label>Confirm Password:</label>
+            <input type="password" name="confirmPassword">
+            <br>
+            <span style="color: red;"><%= errors.confirmPassword?.msg %></span>
+            <br><br>
+        </div>
+
+        <div>
+            <label>Gender:</label>
+            <label><input type="radio" name="gender" value="Male" <%= data.gender === 'Male' ? 'checked' : '' %>> Male</label>
+            <label><input type="radio" name="gender" value="Female" <%= data.gender === 'Female' ? 'checked' : '' %>> Female</label>
+            <br>
+            <span style="color: red;"><%= errors.gender?.msg %></span>
+            <br><br>
+        </div>
+
+        <div>
+            <label>Hobbies:</label>
+            <label><input type="checkbox" name="hobbies" value="Reading" <%= data.hobbies?.includes('Reading') ? 'checked' : '' %>> Reading</label>
+            <label><input type="checkbox" name="hobbies" value="Traveling" <%= data.hobbies?.includes('Traveling') ? 'checked' : '' %>> Traveling</label>
+            <label><input type="checkbox" name="hobbies" value="Sports" <%= data.hobbies?.includes('Sports') ? 'checked' : '' %>> Sports</label>
+            <br>
+            <span style="color: red;"><%= errors.hobbies?.msg %></span>
+            <br><br>
+        </div>
+
+        <div>
+            <label>Profile Picture:</label>
+            <input type="file" name="profilePic" accept="image/*">
+            <br><br>
+        </div>
+
+        <div>
+            <label>Other Pictures:</label>
+            <input type="file" name="otherPics" multiple accept="image/*">
+            <br><br>
+        </div>
+
+        <div>
+            <button type="submit">Register</button>
+        </div>
+    </form>
+</body>
+</html>

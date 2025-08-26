@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Shop</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <h2>Shop</h2>
+  <div id="products"></div>
+  <script>
+    const userId = "68a93e57dd8b9d39f5318f03"; 
+
+    fetch("/user/products")
+      .then(res => res.json())
+      .then(products => {
+        document.getElementById("products").innerHTML = products.map(p =>
+          `<div>
+            <h3>${p.name}</h3>
+            <p>Price: ₹${p.price}</p>
+            <p>Category: ${p.category?.name || "None"}</p>
+            <input type="number" min="1" value="1" id="qty-${p._id}" />
+            <button onclick="addToCart('${p._id}')">Add to Cart</button>
+          </div>`
+        ).join("");
+      });
+
+    function addToCart(productId) {
+  const qty = document.getElementById("qty-" + productId).value;
+  fetch("/cart/add", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ userId, productId, quantity: Number(qty) })
+  })
+  .then(res => res.json())
+  .then(data => {
+    alert("Added to cart!");
+    window.location.href = "cart.html"; // Redirect to cart page
+  });
+}
+  </script>
+</body>
+</html>

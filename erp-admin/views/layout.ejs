@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head><title>ERP Admin</title>
+<link rel="stylesheet" href="https://unpkg.com/mvp.css" />
+</head>
+<body>
+<header>
+  <h1>ERP Admin</h1>
+  <% if (locals.session && session.adminId) { %>
+    <nav><a href="/dashboard">Dashboard</a> | <a href="/employees">Employees</a> | <a href="/logout">Logout</a></nav>
+  <% } %>
+</header>
+<main>
+  <%- body %>
+</main>
+</body>
+</html>

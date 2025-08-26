@@ -1,0 +1,19 @@
+<h2>Employees</h2>
+<p><a href="/employees/new">+ New Employee</a></p>
+<table>
+  <thead><tr><th>EmpID</th><th>Name</th><th>Email</th><th>Dept</th><th>Basic</th><th>Gross</th><th>Net</th><th>Actions</th></tr></thead>
+  <tbody>
+    <% employees.forEach(e => { %>
+      <tr>
+        <td><%= e.empId %></td><td><%= e.name %></td><td><%= e.email %></td><td><%= e.department %></td>
+        <td><%= e.basic %></td><td><%= e.gross %></td><td><%= e.net %></td>
+        <td>
+          <a href="/employees/edit/<%= e._id %>">Edit</a>
+          <form method="post" action="/employees/delete/<%= e._id %>" style="display:inline">
+            <button onclick="return confirm('Delete?')">Delete</button>
+          </form>
+        </td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Employee Profile</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <nav>
+    <a href="/profile.html">Profile</a> |
+    <a href="/leave.html">Leave Application</a> |
+    <a href="#" id="logoutBtn">Logout</a>
+  </nav>
+  <h2>Employee Profile</h2>
+  <div id="profile"></div>
+  <script>
+    // Fetch profile data
+    async function loadProfile() {
+      const token = localStorage.getItem("token");
+      if (!token) return window.location.href = "/login.html";
+      const res = await fetch("/api/profile", {
+        headers: { Authorization: "Bearer " + token }
+      });
+      const data = await res.json();
+      if (data.error) return window.location.href = "/login.html";
+      document.getElementById("profile").innerHTML = `
+        <p><strong>Employee ID:</strong> ${data.empid}</p>
+        <p><strong>Name:</strong> ${data.name}</p>
+        <p><strong>Email:</strong> ${data.email}</p>
+        <p><strong>Department:</strong> ${data.department}</p>
+        <p><strong>Salary:</strong> ₹${data.salary}</p>
+      `;
+    }
+    loadProfile();
+
+    // Logout
+    document.getElementById("logoutBtn").onclick = () => {
+      localStorage.removeItem("token");
+      window.location.href = "/login.html";
+    };
+  </script>
+</body>
+</html>
